@@ -4,7 +4,11 @@
 
 Python · FastAPI · Pi
 
-[测试数据 CSV](frontend/sample.csv) · [指标明细](examples/sample_facts.json) · [示例周报](frontend/example.md) · [校验案例](docs/case-study.md)
+[系统架构与目录](docs/architecture.md) · [测试数据 CSV](frontend/sample.csv) · [指标明细](examples/sample_facts.json) · [示例周报](frontend/example.md) · [校验案例](docs/case-study.md)
+
+## 从五行销售记录到一份周报
+
+打开[测试数据](frontend/sample.csv)，可以看到旅行箱 A01 的销售额从 ¥10,000 增至 ¥12,000，而腰包 E05 的本周退货率为空。对照[周报](frontend/example.md)，前者进入增长分析，后者被标为待核查。
 
 ![运营周报工作台](https://cdn.jsdelivr.net/gh/lin2673338327-crypto/business-ops-agent@92911ee5b3230e282c0a75b4a6c1c5043a5718bf/screenshots/weekly.png)
 
