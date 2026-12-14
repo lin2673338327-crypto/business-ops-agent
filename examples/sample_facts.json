@@ -1,0 +1,1853 @@
+{
+  "meta": {
+    "generated_by": "scripts/slice_metrics.py",
+    "generated_at": "2026-12-14T06:47:30",
+    "source_file": "",
+    "contract": "本文件是周报唯一数值来源；模型不得修改、补算或外推其中任何数字",
+    "company": "",
+    "report_week": "2026-W48",
+    "week_start": "2026-11-23",
+    "week_end": "2026-11-29",
+    "prev_week": "2026-W47",
+    "currency": "CNY",
+    "owner": "",
+    "data_note": "完全合成的演示数据",
+    "record_count": 5,
+    "valid_record_count": 5,
+    "ranking_method": "score = 健康度(0-1) + GMV增量归一 + 库存效率(有库存数据时)；Top 按 score 降序、同分按 GMV 增量；Bottom 按 GMV 环比升序、再按健康分升序；完美引流品（全项达标但 GMV 零增长）单独列出，不占 Top 名额",
+    "weighting_method": "大盘比率为 GMV 加权（曝光与 GMV 为直接求和），与各平台 GMV 权重一致",
+    "thresholds_used": {
+      "gmv_change_wow": 0.0,
+      "ctr": 0.045,
+      "engagement_rate": 0.055,
+      "fav_rate": 0.022,
+      "cvr": 0.032,
+      "roi": 2.6,
+      "gross_margin": 0.42,
+      "return_rate": 0.12,
+      "direction": {
+        "gmv_change_wow": "min",
+        "ctr": "min",
+        "engagement_rate": "min",
+        "fav_rate": "min",
+        "cvr": "min",
+        "roi": "min",
+        "gross_margin": "min",
+        "return_rate": "max"
+      },
+      "fatigue_alert_engagement_drop": -0.25,
+      "return_rate_alert_multiple": 1.3,
+      "roi_alert_ratio": 0.5,
+      "gmv_drop_alert": -0.2,
+      "deviation_alert_threshold": 0.3
+    },
+    "demo_rules": {
+      "labels": {
+        "violation": "【需人工兜底核查】",
+        "warn": "【预警】",
+        "ok": "正常",
+        "na": "数据缺失"
+      },
+      "alert_multiple": 1.3,
+      "deviation_alert_threshold": 0.3
+    },
+    "counts": {
+      "channels": 1,
+      "platforms": 1,
+      "categories": 1,
+      "top": 3,
+      "bottom": 2,
+      "perfect_excluded": 0,
+      "anomalies": 3
+    },
+    "data_gaps": []
+  },
+  "summary": {
+    "market": {
+      "scope": "大盘（电商+批发）",
+      "keys": {
+        "channel": "全部渠道"
+      },
+      "sku_count": 5,
+      "impressions": null,
+      "impressions_prev": null,
+      "impressions_chg": null,
+      "gmv": 32800.0,
+      "gmv_prev": 29500.0,
+      "gmv_chg": 0.1119,
+      "roi": null,
+      "roi_prev": null,
+      "roi_chg": null,
+      "ctr": null,
+      "ctr_prev": null,
+      "ctr_pp": null,
+      "ctr_chg": null,
+      "engagement_rate": null,
+      "engagement_rate_prev": null,
+      "engagement_rate_pp": null,
+      "engagement_rate_chg": null,
+      "fav_rate": null,
+      "fav_rate_prev": null,
+      "fav_rate_pp": null,
+      "fav_rate_chg": null,
+      "cvr": 0.04,
+      "cvr_prev": 0.0344,
+      "cvr_pp": 0.0056,
+      "cvr_chg": 0.1626,
+      "return_rate": 0.0763,
+      "return_rate_prev": 0.0686,
+      "return_rate_pp": 0.0077,
+      "return_rate_chg": 0.1119,
+      "gross_margin": null,
+      "gross_margin_prev": null,
+      "gross_margin_pp": null,
+      "gross_margin_chg": null,
+      "gmv_delta": 3300.0,
+      "gmv_change_wow": 0.1119,
+      "gmv_share": 1.0,
+      "health_checks": [
+        {
+          "field": "ctr",
+          "field_label": "点击率",
+          "value": null,
+          "line": 0.045,
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失"
+        },
+        {
+          "field": "engagement_rate",
+          "field_label": "互动率",
+          "value": null,
+          "line": 0.055,
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失"
+        },
+        {
+          "field": "fav_rate",
+          "field_label": "收藏率",
+          "value": null,
+          "line": 0.022,
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失"
+        },
+        {
+          "field": "cvr",
+          "field_label": "转化率",
+          "value": 0.04,
+          "line": 0.032,
+          "deviation": -0.25,
+          "deviation_label": "偏离健康线 -25.0%",
+          "status": "正常"
+        },
+        {
+          "field": "roi",
+          "field_label": "ROI",
+          "value": null,
+          "line": 2.6,
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失"
+        },
+        {
+          "field": "gross_margin",
+          "field_label": "毛利率",
+          "value": null,
+          "line": 0.42,
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失"
+        },
+        {
+          "field": "return_rate",
+          "field_label": "退货率",
+          "value": 0.0763,
+          "line": 0.12,
+          "deviation": -0.3642,
+          "deviation_label": "偏离健康线 -36.4%",
+          "status": "正常"
+        },
+        {
+          "field": "gmv_change_wow",
+          "field_label": "GMV 环比",
+          "value": 0.1119,
+          "line": 0.0,
+          "deviation": 0.1119,
+          "deviation_label": "低于健康线 11.2pp",
+          "status": "【预警】"
+        }
+      ],
+      "warn_fields": [
+        "GMV 环比"
+      ],
+      "missing_fields": []
+    },
+    "channels": [
+      {
+        "scope": "电商渠道",
+        "keys": {
+          "channel": "电商"
+        },
+        "sku_count": 5,
+        "impressions": null,
+        "impressions_prev": null,
+        "impressions_chg": null,
+        "gmv": 32800.0,
+        "gmv_prev": 29500.0,
+        "gmv_chg": 0.1119,
+        "roi": null,
+        "roi_prev": null,
+        "roi_chg": null,
+        "ctr": null,
+        "ctr_prev": null,
+        "ctr_pp": null,
+        "ctr_chg": null,
+        "engagement_rate": null,
+        "engagement_rate_prev": null,
+        "engagement_rate_pp": null,
+        "engagement_rate_chg": null,
+        "fav_rate": null,
+        "fav_rate_prev": null,
+        "fav_rate_pp": null,
+        "fav_rate_chg": null,
+        "cvr": 0.04,
+        "cvr_prev": 0.0344,
+        "cvr_pp": 0.0056,
+        "cvr_chg": 0.1626,
+        "return_rate": 0.0763,
+        "return_rate_prev": 0.0686,
+        "return_rate_pp": 0.0077,
+        "return_rate_chg": 0.1119,
+        "gross_margin": null,
+        "gross_margin_prev": null,
+        "gross_margin_pp": null,
+        "gross_margin_chg": null,
+        "gmv_delta": 3300.0,
+        "gmv_change_wow": 0.1119,
+        "gmv_share": 1.0,
+        "health_checks": [
+          {
+            "field": "ctr",
+            "field_label": "点击率",
+            "value": null,
+            "line": 0.045,
+            "deviation": null,
+            "deviation_label": "数据缺失",
+            "status": "数据缺失"
+          },
+          {
+            "field": "engagement_rate",
+            "field_label": "互动率",
+            "value": null,
+            "line": 0.055,
+            "deviation": null,
+            "deviation_label": "数据缺失",
+            "status": "数据缺失"
+          },
+          {
+            "field": "fav_rate",
+            "field_label": "收藏率",
+            "value": null,
+            "line": 0.022,
+            "deviation": null,
+            "deviation_label": "数据缺失",
+            "status": "数据缺失"
+          },
+          {
+            "field": "cvr",
+            "field_label": "转化率",
+            "value": 0.04,
+            "line": 0.032,
+            "deviation": -0.25,
+            "deviation_label": "偏离健康线 -25.0%",
+            "status": "正常"
+          },
+          {
+            "field": "roi",
+            "field_label": "ROI",
+            "value": null,
+            "line": 2.6,
+            "deviation": null,
+            "deviation_label": "数据缺失",
+            "status": "数据缺失"
+          },
+          {
+            "field": "gross_margin",
+            "field_label": "毛利率",
+            "value": null,
+            "line": 0.42,
+            "deviation": null,
+            "deviation_label": "数据缺失",
+            "status": "数据缺失"
+          },
+          {
+            "field": "return_rate",
+            "field_label": "退货率",
+            "value": 0.0763,
+            "line": 0.12,
+            "deviation": -0.3642,
+            "deviation_label": "偏离健康线 -36.4%",
+            "status": "正常"
+          },
+          {
+            "field": "gmv_change_wow",
+            "field_label": "GMV 环比",
+            "value": 0.1119,
+            "line": 0.0,
+            "deviation": 0.1119,
+            "deviation_label": "低于健康线 11.2pp",
+            "status": "【预警】"
+          }
+        ],
+        "warn_fields": [
+          "GMV 环比"
+        ],
+        "missing_fields": []
+      }
+    ],
+    "health_check_lines": [
+      {
+        "field": "ctr",
+        "field_label": "点击率",
+        "value": null,
+        "line": 0.045,
+        "deviation": null,
+        "deviation_label": "数据缺失",
+        "status": "数据缺失"
+      },
+      {
+        "field": "engagement_rate",
+        "field_label": "互动率",
+        "value": null,
+        "line": 0.055,
+        "deviation": null,
+        "deviation_label": "数据缺失",
+        "status": "数据缺失"
+      },
+      {
+        "field": "fav_rate",
+        "field_label": "收藏率",
+        "value": null,
+        "line": 0.022,
+        "deviation": null,
+        "deviation_label": "数据缺失",
+        "status": "数据缺失"
+      },
+      {
+        "field": "cvr",
+        "field_label": "转化率",
+        "value": 0.04,
+        "line": 0.032,
+        "deviation": -0.25,
+        "deviation_label": "偏离健康线 -25.0%",
+        "status": "正常"
+      },
+      {
+        "field": "roi",
+        "field_label": "ROI",
+        "value": null,
+        "line": 2.6,
+        "deviation": null,
+        "deviation_label": "数据缺失",
+        "status": "数据缺失"
+      },
+      {
+        "field": "gross_margin",
+        "field_label": "毛利率",
+        "value": null,
+        "line": 0.42,
+        "deviation": null,
+        "deviation_label": "数据缺失",
+        "status": "数据缺失"
+      },
+      {
+        "field": "return_rate",
+        "field_label": "退货率",
+        "value": 0.0763,
+        "line": 0.12,
+        "deviation": -0.3642,
+        "deviation_label": "偏离健康线 -36.4%",
+        "status": "正常"
+      },
+      {
+        "field": "gmv_change_wow",
+        "field_label": "GMV 环比",
+        "value": 0.1119,
+        "line": 0.0,
+        "deviation": 0.1119,
+        "deviation_label": "低于健康线 11.2pp",
+        "status": "【预警】"
+      }
+    ],
+    "healthy_flags": {
+      "gmv_change_wow_positive": true,
+      "all_lines_pass": false
+    },
+    "inventory": null
+  },
+  "inventory": null,
+  "top3": [
+    {
+      "rank": 1,
+      "sku": "A01",
+      "name": "旅行箱",
+      "category": "",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "store": "",
+      "content_type": "",
+      "publish_slot": "",
+      "confidence": "事实（脚本计算）",
+      "metrics_current": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 12000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.08
+      },
+      "metrics_previous": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.03,
+        "gmv": 10000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.07
+      },
+      "pp_changes": {
+        "cvr": 0.01,
+        "return_rate": 0.01
+      },
+      "gmv_delta": 2000.0,
+      "gmv_change_wow": 0.2,
+      "gmv_change_wow_label": "+20.0%",
+      "gmv_share": 0.3659,
+      "score": 0.4775,
+      "health_score": 100.0,
+      "health_hits": 2,
+      "health_expected": 2,
+      "headroom_avg": -0.2916,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_fields": [],
+      "fact_lines": [
+        "点击率 —（线上 4.5%，数据缺失）",
+        "互动率 —（线上 5.5%，数据缺失）",
+        "收藏率 —（线上 2.2%，数据缺失）",
+        "转化率 4.0%（线上 3.2%，达标）",
+        "ROI None（线上 2.6）",
+        "毛利率 —（线上 42.0%，数据缺失）",
+        "退货率 8.0%（线上 12.0%，达标）"
+      ],
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ],
+      "display": {
+        "曝光": "—",
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "4.0%",
+        "GMV": "12,000",
+        "ROI": "—",
+        "毛利率": "—",
+        "退货率": "8.0%",
+        "GMV占比": "36.6%",
+        "健康达标率": "2/2"
+      },
+      "display_changes": {
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "+1.00pp",
+        "毛利率": "—",
+        "退货率": "+1.00pp",
+        "GMV": "+20.0%",
+        "GMV 增量": "+2,000"
+      },
+      "debt_flags": []
+    },
+    {
+      "rank": 2,
+      "sku": "C03",
+      "name": "托特包",
+      "category": "",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "store": "",
+      "content_type": "",
+      "publish_slot": "",
+      "confidence": "事实（脚本计算）",
+      "metrics_current": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 6400.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.05
+      },
+      "metrics_previous": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 5000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.06
+      },
+      "pp_changes": {
+        "cvr": 0.0,
+        "return_rate": -0.01
+      },
+      "gmv_delta": 1400.0,
+      "gmv_change_wow": 0.28,
+      "gmv_change_wow_label": "+28.0%",
+      "gmv_share": 0.1951,
+      "score": 0.3498,
+      "health_score": 100.0,
+      "health_hits": 2,
+      "health_expected": 2,
+      "headroom_avg": -0.4167,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_fields": [],
+      "fact_lines": [
+        "点击率 —（线上 4.5%，数据缺失）",
+        "互动率 —（线上 5.5%，数据缺失）",
+        "收藏率 —（线上 2.2%，数据缺失）",
+        "转化率 4.0%（线上 3.2%，达标）",
+        "ROI None（线上 2.6）",
+        "毛利率 —（线上 42.0%，数据缺失）",
+        "退货率 5.0%（线上 12.0%，达标）"
+      ],
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ],
+      "display": {
+        "曝光": "—",
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "4.0%",
+        "GMV": "6,400",
+        "ROI": "—",
+        "毛利率": "—",
+        "退货率": "5.0%",
+        "GMV占比": "19.5%",
+        "健康达标率": "2/2"
+      },
+      "display_changes": {
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "+0.00pp",
+        "毛利率": "—",
+        "退货率": "-1.00pp",
+        "GMV": "+28.0%",
+        "GMV 增量": "+1,400"
+      },
+      "debt_flags": []
+    },
+    {
+      "rank": 3,
+      "sku": "B02",
+      "name": "双肩包",
+      "category": "",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "store": "",
+      "content_type": "",
+      "publish_slot": "",
+      "confidence": "事实（脚本计算）",
+      "metrics_current": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.05,
+        "gmv": 9600.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.06
+      },
+      "metrics_previous": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 8000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.06
+      },
+      "pp_changes": {
+        "cvr": 0.01,
+        "return_rate": 0.0
+      },
+      "gmv_delta": 1600.0,
+      "gmv_change_wow": 0.2,
+      "gmv_change_wow_label": "+20.0%",
+      "gmv_share": 0.2927,
+      "score": 0.3418,
+      "health_score": 100.0,
+      "health_hits": 2,
+      "health_expected": 2,
+      "headroom_avg": -0.5312,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_fields": [],
+      "fact_lines": [
+        "点击率 —（线上 4.5%，数据缺失）",
+        "互动率 —（线上 5.5%，数据缺失）",
+        "收藏率 —（线上 2.2%，数据缺失）",
+        "转化率 5.0%（线上 3.2%，达标）",
+        "ROI None（线上 2.6）",
+        "毛利率 —（线上 42.0%，数据缺失）",
+        "退货率 6.0%（线上 12.0%，达标）"
+      ],
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ],
+      "display": {
+        "曝光": "—",
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "5.0%",
+        "GMV": "9,600",
+        "ROI": "—",
+        "毛利率": "—",
+        "退货率": "6.0%",
+        "GMV占比": "29.3%",
+        "健康达标率": "2/2"
+      },
+      "display_changes": {
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "+1.00pp",
+        "毛利率": "—",
+        "退货率": "+0.00pp",
+        "GMV": "+20.0%",
+        "GMV 增量": "+1,600"
+      },
+      "debt_flags": []
+    }
+  ],
+  "bottom2": [
+    {
+      "rank": 1,
+      "sku": "D04",
+      "name": "登机箱",
+      "category": "",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "store": "",
+      "content_type": "",
+      "publish_slot": "",
+      "confidence": "事实（脚本计算）",
+      "metrics_current": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.02,
+        "gmv": 3000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.17
+      },
+      "metrics_previous": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.03,
+        "gmv": 4500.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.09
+      },
+      "pp_changes": {
+        "cvr": -0.01,
+        "return_rate": 0.08
+      },
+      "gmv_delta": -1500.0,
+      "gmv_change_wow": -0.3333,
+      "gmv_change_wow_label": "-33.3%",
+      "gmv_share": 0.0915,
+      "score": 0.6,
+      "health_score": 0.0,
+      "health_hits": 0,
+      "health_expected": 2,
+      "headroom_avg": 0.3959,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_fields": [
+        {
+          "field": "cvr",
+          "label": "转化率",
+          "deviation": 0.375,
+          "deviation_label": "偏离健康线 37.5%"
+        },
+        {
+          "field": "return_rate",
+          "label": "退货率",
+          "deviation": 0.4167,
+          "deviation_label": "偏离健康线 41.7%"
+        }
+      ],
+      "fact_lines": [
+        "点击率 —（线上 4.5%，数据缺失）",
+        "互动率 —（线上 5.5%，数据缺失）",
+        "收藏率 —（线上 2.2%，数据缺失）",
+        "转化率 2.0%（线上 3.2%，偏离健康线 37.5%）",
+        "ROI None（线上 2.6）",
+        "毛利率 —（线上 42.0%，数据缺失）",
+        "退货率 17.0%（线上 12.0%，偏离健康线 41.7%）"
+      ],
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ],
+      "display": {
+        "曝光": "—",
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "2.0%",
+        "GMV": "3,000",
+        "ROI": "—",
+        "毛利率": "—",
+        "退货率": "17.0%",
+        "GMV占比": "9.2%",
+        "健康达标率": "0/2"
+      },
+      "display_changes": {
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "-1.00pp",
+        "毛利率": "—",
+        "退货率": "+8.00pp",
+        "GMV": "-33.3%",
+        "GMV 增量": "-1,500"
+      },
+      "debt_flags": [
+        "转化率 未达标",
+        "退货率 未达标"
+      ]
+    },
+    {
+      "rank": 2,
+      "sku": "E05",
+      "name": "腰包",
+      "category": "",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "store": "",
+      "content_type": "",
+      "publish_slot": "",
+      "confidence": "事实（脚本计算）",
+      "metrics_current": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.02,
+        "gmv": 1800.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": null
+      },
+      "metrics_previous": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.03,
+        "gmv": 2000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.07
+      },
+      "pp_changes": {
+        "cvr": -0.01
+      },
+      "gmv_delta": -200.0,
+      "gmv_change_wow": -0.1,
+      "gmv_change_wow_label": "-10.0%",
+      "gmv_share": 0.0549,
+      "score": 0.6732,
+      "health_score": 0.0,
+      "health_hits": 0,
+      "health_expected": 1,
+      "headroom_avg": 0.375,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_fields": [
+        {
+          "field": "cvr",
+          "label": "转化率",
+          "deviation": 0.375,
+          "deviation_label": "偏离健康线 37.5%"
+        }
+      ],
+      "fact_lines": [
+        "点击率 —（线上 4.5%，数据缺失）",
+        "互动率 —（线上 5.5%，数据缺失）",
+        "收藏率 —（线上 2.2%，数据缺失）",
+        "转化率 2.0%（线上 3.2%，偏离健康线 37.5%）",
+        "ROI None（线上 2.6）",
+        "毛利率 —（线上 42.0%，数据缺失）",
+        "退货率 —（线上 12.0%，数据缺失）"
+      ],
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "return_rate",
+        "roi"
+      ],
+      "display": {
+        "曝光": "—",
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "2.0%",
+        "GMV": "1,800",
+        "ROI": "—",
+        "毛利率": "—",
+        "退货率": "—",
+        "GMV占比": "5.5%",
+        "健康达标率": "0/1"
+      },
+      "display_changes": {
+        "CTR": "—",
+        "互动率": "—",
+        "收藏率": "—",
+        "CVR": "-1.00pp",
+        "毛利率": "—",
+        "退货率": "—",
+        "GMV": "-10.0%",
+        "GMV 增量": "-200"
+      },
+      "debt_flags": [
+        "转化率 未达标"
+      ]
+    }
+  ],
+  "perfect_products": [],
+  "perfect_eligible_skus": [],
+  "anomalies": [
+    {
+      "type": "退货率统计异常",
+      "sku": "D04",
+      "name": "登机箱",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "detail": "退货率 17.0%，为健康线 12.0% 的 1.42 倍，需核查是否统计口径/物流破损/标题描述误导",
+      "label": "【需人工兜底核查】"
+    },
+    {
+      "type": "GMV 断崖",
+      "sku": "D04",
+      "name": "登机箱",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "detail": "GMV 环比 -33.3%，跌幅超过 20% 的止损阈值，当日即需检查活动/库存/竞品动作",
+      "label": "【预警】"
+    },
+    {
+      "type": "数据缺失",
+      "sku": "E05",
+      "name": "腰包",
+      "channel": "电商",
+      "platform": "旗舰店",
+      "detail": "本周或上周缺 退货率，请核实对应统计周期，不按零处理",
+      "label": "【需人工兜底核查】"
+    }
+  ],
+  "manual_review_required": [
+    {
+      "sku": "D04",
+      "name": "登机箱",
+      "type": "退货率统计异常",
+      "label": "【需人工兜底核查】",
+      "detail": "退货率 17.0%，为健康线 12.0% 的 1.42 倍，需核查是否统计口径/物流破损/标题描述误导"
+    },
+    {
+      "sku": "D04",
+      "name": "登机箱",
+      "type": "GMV 断崖",
+      "label": "【预警】",
+      "detail": "GMV 环比 -33.3%，跌幅超过 20% 的止损阈值，当日即需检查活动/库存/竞品动作"
+    },
+    {
+      "sku": "E05",
+      "name": "腰包",
+      "type": "数据缺失",
+      "label": "【需人工兜底核查】",
+      "detail": "本周或上周缺 退货率，请核实对应统计周期，不按零处理"
+    }
+  ],
+  "all_skus": [
+    {
+      "sku": "A01",
+      "name": "旅行箱",
+      "category": "",
+      "platform": "旗舰店",
+      "store": "",
+      "channel": "电商",
+      "content_type": "",
+      "publish_slot": "",
+      "metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 12000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.08
+      },
+      "previous_metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.03,
+        "gmv": 10000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.07
+      },
+      "changes": {
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.01,
+        "return_rate": 0.01,
+        "gross_margin": null
+      },
+      "gmv_delta": 2000.0,
+      "gmv_change_wow": 0.2,
+      "gmv_change_wow_label": "+20.0%",
+      "gmv_share": 0.3659,
+      "health_score": 100.0,
+      "health_hits": 2,
+      "health_expected": 2,
+      "headroom_avg": -0.2916,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_count": 0,
+      "warn_fields": [],
+      "warn_labels": [],
+      "health_checks": [
+        {
+          "field": "ctr",
+          "field_label": "点击率",
+          "value": null,
+          "line": 0.045,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "engagement_rate",
+          "field_label": "互动率",
+          "value": null,
+          "line": 0.055,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "fav_rate",
+          "field_label": "收藏率",
+          "value": null,
+          "line": 0.022,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "cvr",
+          "field_label": "转化率",
+          "value": 0.04,
+          "line": 0.032,
+          "direction": "min",
+          "deviation": -0.25,
+          "deviation_label": "达标",
+          "status": "正常",
+          "multiple_of_line": null
+        },
+        {
+          "field": "roi",
+          "field_label": "ROI",
+          "value": null,
+          "line": 2.6,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "gross_margin",
+          "field_label": "毛利率",
+          "value": null,
+          "line": 0.42,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "return_rate",
+          "field_label": "退货率",
+          "value": 0.08,
+          "line": 0.12,
+          "direction": "max",
+          "deviation": -0.3333,
+          "deviation_label": "达标",
+          "status": "正常",
+          "multiple_of_line": null
+        }
+      ],
+      "is_perfect": true,
+      "priority": "完美引流品",
+      "score": 0.4775,
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ]
+    },
+    {
+      "sku": "B02",
+      "name": "双肩包",
+      "category": "",
+      "platform": "旗舰店",
+      "store": "",
+      "channel": "电商",
+      "content_type": "",
+      "publish_slot": "",
+      "metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.05,
+        "gmv": 9600.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.06
+      },
+      "previous_metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 8000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.06
+      },
+      "changes": {
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.01,
+        "return_rate": 0.0,
+        "gross_margin": null
+      },
+      "gmv_delta": 1600.0,
+      "gmv_change_wow": 0.2,
+      "gmv_change_wow_label": "+20.0%",
+      "gmv_share": 0.2927,
+      "health_score": 100.0,
+      "health_hits": 2,
+      "health_expected": 2,
+      "headroom_avg": -0.5312,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_count": 0,
+      "warn_fields": [],
+      "warn_labels": [],
+      "health_checks": [
+        {
+          "field": "ctr",
+          "field_label": "点击率",
+          "value": null,
+          "line": 0.045,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "engagement_rate",
+          "field_label": "互动率",
+          "value": null,
+          "line": 0.055,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "fav_rate",
+          "field_label": "收藏率",
+          "value": null,
+          "line": 0.022,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "cvr",
+          "field_label": "转化率",
+          "value": 0.05,
+          "line": 0.032,
+          "direction": "min",
+          "deviation": -0.5625,
+          "deviation_label": "达标",
+          "status": "正常",
+          "multiple_of_line": null
+        },
+        {
+          "field": "roi",
+          "field_label": "ROI",
+          "value": null,
+          "line": 2.6,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "gross_margin",
+          "field_label": "毛利率",
+          "value": null,
+          "line": 0.42,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "return_rate",
+          "field_label": "退货率",
+          "value": 0.06,
+          "line": 0.12,
+          "direction": "max",
+          "deviation": -0.5,
+          "deviation_label": "达标",
+          "status": "正常",
+          "multiple_of_line": null
+        }
+      ],
+      "is_perfect": true,
+      "priority": "完美引流品",
+      "score": 0.3418,
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ]
+    },
+    {
+      "sku": "C03",
+      "name": "托特包",
+      "category": "",
+      "platform": "旗舰店",
+      "store": "",
+      "channel": "电商",
+      "content_type": "",
+      "publish_slot": "",
+      "metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 6400.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.05
+      },
+      "previous_metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.04,
+        "gmv": 5000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.06
+      },
+      "changes": {
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.0,
+        "return_rate": -0.01,
+        "gross_margin": null
+      },
+      "gmv_delta": 1400.0,
+      "gmv_change_wow": 0.28,
+      "gmv_change_wow_label": "+28.0%",
+      "gmv_share": 0.1951,
+      "health_score": 100.0,
+      "health_hits": 2,
+      "health_expected": 2,
+      "headroom_avg": -0.4167,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_count": 0,
+      "warn_fields": [],
+      "warn_labels": [],
+      "health_checks": [
+        {
+          "field": "ctr",
+          "field_label": "点击率",
+          "value": null,
+          "line": 0.045,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "engagement_rate",
+          "field_label": "互动率",
+          "value": null,
+          "line": 0.055,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "fav_rate",
+          "field_label": "收藏率",
+          "value": null,
+          "line": 0.022,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "cvr",
+          "field_label": "转化率",
+          "value": 0.04,
+          "line": 0.032,
+          "direction": "min",
+          "deviation": -0.25,
+          "deviation_label": "达标",
+          "status": "正常",
+          "multiple_of_line": null
+        },
+        {
+          "field": "roi",
+          "field_label": "ROI",
+          "value": null,
+          "line": 2.6,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "gross_margin",
+          "field_label": "毛利率",
+          "value": null,
+          "line": 0.42,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "return_rate",
+          "field_label": "退货率",
+          "value": 0.05,
+          "line": 0.12,
+          "direction": "max",
+          "deviation": -0.5833,
+          "deviation_label": "达标",
+          "status": "正常",
+          "multiple_of_line": null
+        }
+      ],
+      "is_perfect": true,
+      "priority": "完美引流品",
+      "score": 0.3498,
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ]
+    },
+    {
+      "sku": "D04",
+      "name": "登机箱",
+      "category": "",
+      "platform": "旗舰店",
+      "store": "",
+      "channel": "电商",
+      "content_type": "",
+      "publish_slot": "",
+      "metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.02,
+        "gmv": 3000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.17
+      },
+      "previous_metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.03,
+        "gmv": 4500.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.09
+      },
+      "changes": {
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": -0.01,
+        "return_rate": 0.08,
+        "gross_margin": null
+      },
+      "gmv_delta": -1500.0,
+      "gmv_change_wow": -0.3333,
+      "gmv_change_wow_label": "-33.3%",
+      "gmv_share": 0.0915,
+      "health_score": 0.0,
+      "health_hits": 0,
+      "health_expected": 2,
+      "headroom_avg": 0.3959,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_count": 2,
+      "warn_fields": [
+        "cvr",
+        "return_rate"
+      ],
+      "warn_labels": [
+        "转化率",
+        "退货率"
+      ],
+      "health_checks": [
+        {
+          "field": "ctr",
+          "field_label": "点击率",
+          "value": null,
+          "line": 0.045,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "engagement_rate",
+          "field_label": "互动率",
+          "value": null,
+          "line": 0.055,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "fav_rate",
+          "field_label": "收藏率",
+          "value": null,
+          "line": 0.022,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "cvr",
+          "field_label": "转化率",
+          "value": 0.02,
+          "line": 0.032,
+          "direction": "min",
+          "deviation": 0.375,
+          "deviation_label": "偏离健康线 37.5%",
+          "status": "【预警】",
+          "multiple_of_line": null
+        },
+        {
+          "field": "roi",
+          "field_label": "ROI",
+          "value": null,
+          "line": 2.6,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "gross_margin",
+          "field_label": "毛利率",
+          "value": null,
+          "line": 0.42,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "return_rate",
+          "field_label": "退货率",
+          "value": 0.17,
+          "line": 0.12,
+          "direction": "max",
+          "deviation": 0.4167,
+          "deviation_label": "偏离健康线 41.7%",
+          "status": "【预警】",
+          "multiple_of_line": 1.42
+        }
+      ],
+      "is_perfect": false,
+      "priority": "",
+      "score": 0.6,
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "roi"
+      ]
+    },
+    {
+      "sku": "E05",
+      "name": "腰包",
+      "category": "",
+      "platform": "旗舰店",
+      "store": "",
+      "channel": "电商",
+      "content_type": "",
+      "publish_slot": "",
+      "metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.02,
+        "gmv": 1800.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": null
+      },
+      "previous_metrics": {
+        "impressions": null,
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": 0.03,
+        "gmv": 2000.0,
+        "roi": null,
+        "gross_margin": null,
+        "return_rate": 0.07
+      },
+      "changes": {
+        "ctr": null,
+        "engagement_rate": null,
+        "fav_rate": null,
+        "cvr": -0.01,
+        "return_rate": null,
+        "gross_margin": null
+      },
+      "gmv_delta": -200.0,
+      "gmv_change_wow": -0.1,
+      "gmv_change_wow_label": "-10.0%",
+      "gmv_share": 0.0549,
+      "health_score": 0.0,
+      "health_hits": 0,
+      "health_expected": 1,
+      "headroom_avg": 0.375,
+      "turnover": null,
+      "behavioral_health": null,
+      "warn_count": 1,
+      "warn_fields": [
+        "cvr"
+      ],
+      "warn_labels": [
+        "转化率"
+      ],
+      "health_checks": [
+        {
+          "field": "ctr",
+          "field_label": "点击率",
+          "value": null,
+          "line": 0.045,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "engagement_rate",
+          "field_label": "互动率",
+          "value": null,
+          "line": 0.055,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "fav_rate",
+          "field_label": "收藏率",
+          "value": null,
+          "line": 0.022,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "cvr",
+          "field_label": "转化率",
+          "value": 0.02,
+          "line": 0.032,
+          "direction": "min",
+          "deviation": 0.375,
+          "deviation_label": "偏离健康线 37.5%",
+          "status": "【预警】",
+          "multiple_of_line": null
+        },
+        {
+          "field": "roi",
+          "field_label": "ROI",
+          "value": null,
+          "line": 2.6,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "gross_margin",
+          "field_label": "毛利率",
+          "value": null,
+          "line": 0.42,
+          "direction": "min",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        },
+        {
+          "field": "return_rate",
+          "field_label": "退货率",
+          "value": null,
+          "line": 0.12,
+          "direction": "max",
+          "deviation": null,
+          "deviation_label": "数据缺失",
+          "status": "数据缺失",
+          "multiple_of_line": null
+        }
+      ],
+      "is_perfect": false,
+      "priority": "",
+      "score": 0.6732,
+      "notes": "",
+      "missing_fields": [
+        "ctr",
+        "engagement_rate",
+        "fav_rate",
+        "gross_margin",
+        "impressions",
+        "return_rate",
+        "roi"
+      ]
+    }
+  ],
+  "platform_inventory": {
+    "channels": [
+      {
+        "channel": "电商",
+        "sku_count": 5,
+        "gmv": 32800.0,
+        "gmv_share": 1.0
+      }
+    ],
+    "platforms": [
+      {
+        "key": "电商|旗舰店",
+        "channel": "电商",
+        "platform": "旗舰店",
+        "sku_count": 5,
+        "gmv": 32800.0,
+        "gmv_prev": 29500.0,
+        "gmv_prev_available": true,
+        "impressions": 0.0,
+        "sku_missing_fields": [
+          {
+            "sku": "A01",
+            "field": "ctr"
+          },
+          {
+            "sku": "A01",
+            "field": "engagement_rate"
+          },
+          {
+            "sku": "A01",
+            "field": "fav_rate"
+          },
+          {
+            "sku": "A01",
+            "field": "gross_margin"
+          },
+          {
+            "sku": "A01",
+            "field": "impressions"
+          },
+          {
+            "sku": "A01",
+            "field": "roi"
+          },
+          {
+            "sku": "B02",
+            "field": "ctr"
+          },
+          {
+            "sku": "B02",
+            "field": "engagement_rate"
+          },
+          {
+            "sku": "B02",
+            "field": "fav_rate"
+          },
+          {
+            "sku": "B02",
+            "field": "gross_margin"
+          },
+          {
+            "sku": "B02",
+            "field": "impressions"
+          },
+          {
+            "sku": "B02",
+            "field": "roi"
+          },
+          {
+            "sku": "C03",
+            "field": "ctr"
+          },
+          {
+            "sku": "C03",
+            "field": "engagement_rate"
+          },
+          {
+            "sku": "C03",
+            "field": "fav_rate"
+          },
+          {
+            "sku": "C03",
+            "field": "gross_margin"
+          },
+          {
+            "sku": "C03",
+            "field": "impressions"
+          },
+          {
+            "sku": "C03",
+            "field": "roi"
+          },
+          {
+            "sku": "D04",
+            "field": "ctr"
+          },
+          {
+            "sku": "D04",
+            "field": "engagement_rate"
+          },
+          {
+            "sku": "D04",
+            "field": "fav_rate"
+          },
+          {
+            "sku": "D04",
+            "field": "gross_margin"
+          },
+          {
+            "sku": "D04",
+            "field": "impressions"
+          },
+          {
+            "sku": "D04",
+            "field": "roi"
+          },
+          {
+            "sku": "E05",
+            "field": "ctr"
+          },
+          {
+            "sku": "E05",
+            "field": "engagement_rate"
+          },
+          {
+            "sku": "E05",
+            "field": "fav_rate"
+          },
+          {
+            "sku": "E05",
+            "field": "gross_margin"
+          },
+          {
+            "sku": "E05",
+            "field": "impressions"
+          },
+          {
+            "sku": "E05",
+            "field": "return_rate"
+          },
+          {
+            "sku": "E05",
+            "field": "roi"
+          }
+        ],
+        "missing_fields": [
+          "ctr",
+          "engagement_rate",
+          "fav_rate",
+          "gross_margin",
+          "impressions",
+          "return_rate",
+          "roi"
+        ],
+        "gmv_change_wow": 0.1119,
+        "gmv_share": 1.0
+      }
+    ],
+    "missing_field_summary": {
+      "ctr": [
+        "旗舰店 5条"
+      ],
+      "engagement_rate": [
+        "旗舰店 5条"
+      ],
+      "fav_rate": [
+        "旗舰店 5条"
+      ],
+      "gross_margin": [
+        "旗舰店 5条"
+      ],
+      "impressions": [
+        "旗舰店 5条"
+      ],
+      "return_rate": [
+        "旗舰店 5条"
+      ],
+      "roi": [
+        "旗舰店 5条"
+      ]
+    }
+  },
+  "integrity": {
+    "check": "所有 metrics_current/metrics_previous 均为输入文件原值的四舍五入，未做任何估算",
+    "rounding": "比率保留 4 位小数，金额保留 2 位整数部分，派生比率保留 4 位"
+  }
+}

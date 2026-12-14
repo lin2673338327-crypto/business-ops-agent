@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>示例箱包《周度运营周报》智能助手</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312213a'/%3E%3Crect x='9' y='9' width='14' height='15' rx='2.5' fill='none' stroke='%23c87137' stroke-width='2.2'/%3E%3Cline x1='16' y1='9' x2='16' y2='16' stroke='%23c87137' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="/static/js/marked.umd.js"></script>
+</head>
+<body>
+
+<header class="banner">
+  <div class="banner-inner">
+    <div class="banner-main">
+      <div class="brand-line"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#4275fa"/><path d="M7 18V13M13 18V7M19 18V10" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>示例箱包　 /　运营中台</div>
+      <h1>周度经营报告</h1>
+      <p class="sub">汇总近 7 天的销售、渠道和售后数据，生成经营分析与下周建议。</p>
+      <div class="banner-alert" id="bannerAlert"></div>
+    </div>
+    <div class="status-pill" id="statusPill">
+      <span class="dot"></span><span id="statusText">定时任务已就绪 · 正在读取下次运行时间…</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- ================= 左栏操作台 ================= -->
+  <aside>
+    <section class="card">
+      <div class="card-head">
+        <h2>生成设置</h2>
+        <span class="hint">每周五定时生成</span>
+      </div>
+      <div class="card-body">
+        <div class="field">
+          <div class="label"><span class="num-badge">1</span>统计周期</div>
+          <div class="seg" id="periodSeg">
+            <button data-mode="this" class="active">本周数据</button>
+            <button data-mode="last">上周数据</button>
+          </div>
+          <div class="date-row">
+            <input type="date" id="startDate">
+            <span class="tilde">→</span>
+            <input type="date" id="endDate">
+          </div>
+          <div class="period-note" id="periodNote">默认取最近完整 7 天</div>
+          <details class="sheet">
+            <summary id="sheetTitle">导入 Excel / CSV（可选）</summary>
+            <p>每个 SKU 一行，按所选周期汇总。首张工作表，最多 1000 行、2 MB。比率填 12% 或 0.12。<a href="/static/sample.csv" download>下载模板</a></p>
+            <input type="file" id="sheetFile" accept=".xlsx,.csv" aria-label="选择周汇总文件">
+            <div id="sheetMap"></div>
+            <p id="sheetNote" role="status">预览仅在本地处理。手动生成会将映射数据用于模型分析并保留本地快照，请先脱敏。定时任务仍用原接口。</p>
+            <button id="sheetCheck" hidden>确认映射并预览</button>
+            <button id="sheetClear">恢复业务接口</button>
+          </details>
+        </div>
+
+        <div class="field">
+          <div class="label"><span class="num-badge">2</span>关注渠道 <span class="opt">（默认全选）</span></div>
+          <div class="tags" id="channelTags"></div>
+        </div>
+
+        <div class="field">
+          <div class="label"><span class="num-badge">3</span>本周补充背景 <span class="opt">（选填）</span></div>
+          <textarea id="focusNote" placeholder="例：本周重点关注 24 寸铝框拉杆箱直播退货率上升原因"></textarea>
+          <div class="examples" id="focusExamples">
+            <button data-text="本周重点关注 24 寸铝框拉杆箱直播退货率上升原因">24 寸箱退货率</button>
+            <button data-text="抖音自播直播间换了新主播，互动和转化是否受影响请重点分析">抖音换主播</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <button class="btn-primary" id="btnGenerate">立即生成本周运营周报</button>
+          <button class="btn-secondary" id="btnSimulate">🕔 一键模拟「周五 17:00 定时自动生成」</button>
+          <div class="tiny-note">无需填写参数，自动按默认规则拉取近 7 天接口数据并触发定时流程</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>历史周报归档</h2>
+        <span class="hint" id="historyCount">0 份</span>
+      </div>
+      <div class="history" id="historyList">
+        <div class="empty-hint">还没有生成记录，点上面按钮试试</div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ================= 右栏主视区 ================= -->
+  <section class="main-col">
+    <div class="card">
+      <div class="stepper" id="stepper">
+        <div class="step" data-key="fetch_data">
+          <div class="idx"><span>1</span></div>
+          <div class="name">获取数据</div>
+          <div class="desc" id="desc-fetch_data">调用业务数据接口</div>
+        </div>
+        <div class="step" data-key="load_skill">
+          <div class="idx"><span>2</span></div>
+          <div class="name">核算指标</div>
+          <div class="desc" id="desc-load_skill">加载周报规则</div>
+        </div>
+        <div class="step" data-key="pi_analyze">
+          <div class="idx"><span>3</span></div>
+          <div class="name">生成分析</div>
+          <div class="desc" id="desc-pi_analyze">按模板逐段生成</div>
+        </div>
+        <div class="step" data-key="save_files">
+          <div class="idx"><span>4</span></div>
+          <div class="name">核对并归档</div>
+          <div class="desc" id="desc-save_files">保存两种格式</div>
+        </div>
+      </div>
+      <div class="logbar">
+        <span id="logHint">生成进度</span>
+        <button id="btnToggleLogs">查看后台调用日志 ▾</button>
+      </div>
+      <div class="logs" id="logs"></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <div class="toolbar">
+        <div class="file" id="currentFile">当前未选择周报</div>
+        <div class="tabs">
+          <button data-tab="pretty" class="active">重点摘要</button>
+          <button data-tab="raw">Markdown 原文</button>
+        </div>
+        <div class="acts">
+          <button class="mini-btn" id="btnCopy">复制全文</button>
+          <a class="mini-btn" id="btnPreview" target="_blank" href="#">查看完整报告</a>
+          <a class="mini-btn" id="btnDownload" href="#">下载 Markdown</a>
+        </div>
+      </div>
+      <div id="metrics" hidden></div><div class="reader" id="reader">
+        <div class="empty-state">
+          <div class="glyph">📄</div>
+          <h3>还没有生成周报</h3>
+          <p>在左侧确认统计周期后，点击「立即生成本周运营周报」；演示定时任务可点「一键模拟周五 17:00 定时自动生成」。生成完成后，完整周报会直接显示在这里。</p>
+          <div class="steps-guide">
+            <span>① 选周期</span><span>② 点生成</span><span>③ 预览 / 导出</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

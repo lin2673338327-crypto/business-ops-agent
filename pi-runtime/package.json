@@ -1,0 +1,11 @@
+{
+  "name": "demo-weekly-ops-agent-pi-runtime",
+  "version": "1.0.0",
+  "description": "Pi Agent 会话执行器（被 backend/services/pi_agent_bridge.py 调用）",
+  "private": true,
+  "main": "pi_agent_runner.mjs",
+  "type": "module",
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "^1.7.0"
+  }
+}
