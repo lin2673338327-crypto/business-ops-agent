@@ -6,7 +6,9 @@ Python · FastAPI · Pi
 
 [测试数据 CSV](frontend/sample.csv) · [指标明细](examples/sample_facts.json) · [示例周报](frontend/example.md) · [校验案例](docs/case-study.md)
 
-![运营周报工作台](screenshots/weekly.png)
+![运营周报工作台](https://cdn.jsdelivr.net/gh/lin2673338327-crypto/business-ops-agent@92911ee5b3230e282c0a75b4a6c1c5043a5718bf/screenshots/weekly.png)
+
+[查看大图](https://cdn.jsdelivr.net/gh/lin2673338327-crypto/business-ops-agent@92911ee5b3230e282c0a75b4a6c1c5043a5718bf/screenshots/weekly.png) · [仓库原图](screenshots/weekly.png)
 
 ## 周报示例
 
